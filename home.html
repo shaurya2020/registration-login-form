@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Registration Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+    .container {
+      width: 380px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .input-box {
+      margin: 10px 0;
+      width: 100%;
+      position: relative;
+    }
+    .input-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #4facfe;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #00c6fb;
+    }
+    .toggle-link {
+      margin-top: 15px;
+      display: block;
+      color: #007bff;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="form-title">Login</h2>
+
+    <!-- Login Form -->
+    <form id="login-form">
+      <div class="input-box">
+        <input type="email" placeholder="Email" required>
+      </div>
+      <div class="input-box">
+        <input type="password" placeholder="Password" required>
+      </div>
+      <button class="btn" type="submit">Login</button>
+      <a class="toggle-link" onclick="toggleForm()">Don’t have an account? Register</a>
+    </form>
+
+    <!-- Registration Form -->
+    <form id="register-form" style="display:none;">
+      <div class="input-box">
+        <input type="text" placeholder="Full Name" required>
+      </div>
+      <div class="input-box">
+        <input type="email" placeholder="Email" required>
+      </div>
+      <div class="input-box">
+        <input type="password" placeholder="Password" required>
+      </div>
+      <div class="input-box">
+        <input type="password" placeholder="Confirm Password" required>
+      </div>
+      <button class="btn" type="submit">Register</button>
+      <a class="toggle-link" onclick="toggleForm()">Already have an account? Login</a>
+    </form>
+  </div>
+
+  <script>
+    function toggleForm() {
+      let loginForm = document.getElementById("login-form");
+      let registerForm = document.getElementById("register-form");
+      let title = document.getElementById("form-title");
+
+      if (loginForm.style.display === "none") {
+        loginForm.style.display = "block";
+        registerForm.style.display = "none";
+        title.innerText = "Login";
+      } else {
+        loginForm.style.display = "none";
+        registerForm.style.display = "block";
+        title.innerText = "Register";
+      }
+    }
+  </script>
+</body>
+</html>
